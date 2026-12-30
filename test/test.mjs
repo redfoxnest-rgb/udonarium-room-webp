@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deflateSync, crc32 } from 'node:zlib';
@@ -122,6 +123,24 @@ try {
   await page.click('button');
   await page.getByText('部屋データの ZIP ではない').waitFor();
   console.log('合格 部屋データでない ZIP を断る');
+
+  // 送る処理が紛れ込んでも、ブラウザが止めること。手元の受け口に何も届かないのを見る。
+  const hits = [];
+  const server = createServer((request, response) => { hits.push(request.url); response.end(); });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  await page.evaluate(origin => {
+    fetch(origin + '/fetch').catch(() => {});
+    navigator.sendBeacon(origin + '/beacon', 'x');
+    new Image().src = origin + '/image';
+    const form = Object.assign(document.createElement('form'), { action: origin + '/form', method: 'post' });
+    document.body.append(form);
+    form.submit();
+  }, 'http://127.0.0.1:' + server.address().port);
+  await page.waitForTimeout(1000);
+  server.closeAllConnections();
+  server.close();
+  assert.deepEqual(hits, [], '外へ送れない');
+  console.log('合格 外への送信をブラウザが止める');
 } finally {
   await browser.close();
 }
