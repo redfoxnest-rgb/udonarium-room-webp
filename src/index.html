@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<!-- connect-src を含め、外への通信をブラウザに止めさせる -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'">
+<title>ユドナリウム部屋データ webp 変換</title>
+<style>
+  body { font: 16px/1.7 system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; background: #fff; }
+  h1 { font-size: 22px; }
+  fieldset { border: 1px solid #bbb; border-radius: 8px; margin: 16px 0; padding: 12px 16px; }
+  label { display: block; }
+  input[type=file] { font: inherit; max-width: 100%; }
+  button { font: inherit; padding: 6px 20px; }
+  small { color: #555; }
+  pre { white-space: pre-wrap; font-size: 12px; }
+  body.over { outline: 3px dashed #47a; outline-offset: 12px; }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: dark; } body { color: #ddd; background: #1b1c1f; } small { color: #aaa; } }
+</style>
+</head>
+<body>
+<h1>ユドナリウム部屋データ webp 変換</h1>
+<p>ユドナリウム系ツールの部屋データ（ZIP）を選ぶと、中の画像を webp に変えて容量を減らし、新しい ZIP として保存します。変換はこのブラウザの中だけで行い、データはどこにも送りません。</p>
+<form>
+  <input type="file" accept=".zip" required aria-label="部屋データの ZIP">
+  <fieldset>
+    <legend>画質</legend>
+    <label><input type="radio" name="quality" value="0.9" checked> 標準（90%）</label>
+    <label><input type="radio" name="quality" value="0.75"> 容量優先（75%）</label>
+    <label><input type="radio" name="quality" value="1"> 無劣化（容量はあまり減りません）</label>
+  </fieldset>
+  <button>変換して保存</button>
+</form>
+<p id="status" role="status"></p>
+<ul id="result"></ul>
+<p><small>動く画像、もともと webp の画像、変換しても軽くならない画像は、そのまま残します。変換した部屋データが開けることを確かめるまで、元の ZIP は消さないでください。読み込む側のツールが webp に対応している必要があります。</small></p>
+<details><summary>ライセンス</summary><pre><!-- licenses --></pre></details>
+<!-- script -->
+</body>
+</html>
