@@ -1,6 +1,6 @@
 {
   "name": "udonarium-room-webp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "ユドナリウム系の部屋データ（ZIP）の画像を webp に変換する Web ツール",
   "license": "MIT",

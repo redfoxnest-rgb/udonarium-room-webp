@@ -14,6 +14,10 @@
   input[type=file] { font: inherit; max-width: 100%; }
   button { font: inherit; padding: 6px 20px; }
   small { color: #555; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #8888; padding: 4px 8px; text-align: left; vertical-align: top; }
+  h2 { font-size: 17px; margin-top: 32px; }
+  summary { margin-top: 12px; }
   pre { white-space: pre-wrap; font-size: 12px; }
   body.over { outline: 3px dashed #47a; outline-offset: 12px; }
   @media (prefers-color-scheme: dark) { :root { color-scheme: dark; } body { color: #ddd; background: #1b1c1f; } small { color: #aaa; } }
@@ -35,6 +39,21 @@
 <p id="status" role="status"></p>
 <ul id="result"></ul>
 <p><small>動く画像、もともと webp の画像、変換しても軽くならない画像は、そのまま残します。変換した部屋データが開けることを確かめるまで、元の ZIP は消さないでください。読み込む側のツールが webp に対応している必要があります。</small></p>
+<h2>対応を確認したツール</h2>
+<table>
+  <tr><th>ツール</th><th>変換</th><th>変換後の読み込み</th></tr>
+  <tr><td>Udonarium（本家。2026-12-31 時点）</td><td>確認済み</td><td>確認済み</td></tr>
+  <tr><td>Udonarium with Fly 1.11.5</td><td>確認済み</td><td>確認済み</td></tr>
+  <tr><td>Udonarium Lycoris（2026-12-31 時点）</td><td>確認済み</td><td>確認済み</td></tr>
+  <tr><td>そのほかのユドナリウム系</td><td>未確認</td><td>未確認</td></tr>
+</table>
+<p><small>ブラウザは、パソコンの Chromium（Chrome・Edge のもとになっているもの）で確認しています。Safari・Firefox・スマートフォンは未確認です。ココフォリアなど、保存の形が違うツールの部屋データは変換できません。</small></p>
+<details><summary>バージョン 1.1.0（2026-12-31 更新）</summary>
+<ul>
+  <li>1.1.0（2026-12-31）：Udonarium with Fly の部屋データに対応</li>
+  <li>1.0.1（2026-12-30）：フォームを使った外への送信も、ブラウザに止めさせるように変更</li>
+  <li>1.0.0（2026-12-30）：公開</li>
+</ul></details>
 <details><summary>ライセンス</summary><pre>MIT License
 
 Copyright (c) 2026 redfoxnest-rgb
