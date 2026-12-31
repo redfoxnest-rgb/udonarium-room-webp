@@ -10,5 +10,6 @@ const { outputFiles } = await build({
 const read = name => readFileSync(name, 'utf8');
 const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 writeFileSync('docs/index.html', read('src/index.html')
+  .replaceAll('<!-- version -->', JSON.parse(read('package.json')).version)
   .replace('<!-- licenses -->', () => escape(read('LICENSE') + '\n\n' + read('THIRD_PARTY_LICENSES.txt')))
   .replace('<!-- script -->', () => '<script>' + outputFiles[0].text.replace(/<\/script/gi, '<\\/script') + '</script>'));
