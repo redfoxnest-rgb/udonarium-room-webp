@@ -83,8 +83,9 @@ export async function convertRoom(source, { quality = 0.9, onProgress = () => {}
   if (!globalThis.crypto?.subtle) throw new Error('https:// で始まる場所に置いて開いてください');
   const input = await JSZip.loadAsync(source);
   const entries = Object.values(input.files).filter(entry => !entry.dir);
-  if (!entries.some(entry => /(^|\/)(data|gm-inventory)\.xml$/.test(entry.name))) {
-    throw new Error('部屋データの ZIP ではないようです（data.xml がありません）');
+  // XML の名前はツールによって違う（data.xml、with Fly の fly_data.xml など）ので、名前は決めつけない。
+  if (!entries.some(entry => /\.xml$/i.test(entry.name))) {
+    throw new Error('部屋データの ZIP ではないようです（XML ファイルがありません）');
   }
   const images = [];
   const renamed = new Map(); // 前の番号 → 新しい番号

@@ -124,6 +124,16 @@ try {
   await page.getByText('部屋データの ZIP ではない').waitFor();
   console.log('合格 部屋データでない ZIP を断る');
 
+  // Udonarium with Fly は、XML の名前が fly_ で始まる。
+  const fly = join(work, 'fly.zip'), flyXml = `<room><game-table backgroundImageIdentifier2="${id.big}"/><data name="shadowImageIdentifier" type="image" currentValue="${id.big}"></data></room>`;
+  writeFileSync(fly, await new JSZip().file('fly_data.xml', flyXml).file(names.big, images.big).generateAsync({ type: 'nodebuffer' }));
+  await page.setInputFiles('input[type=file]', fly);
+  const [flyDownload] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }), page.click('button')]);
+  const flyAfter = await JSZip.loadAsync(readFileSync(await flyDownload.path()));
+  const flyId = Object.keys(flyAfter.files).find(name => name.endsWith('.webp')).replace('.webp', '');
+  assert.equal(await flyAfter.file('fly_data.xml').async('string'), flyXml.replaceAll(id.big, flyId));
+  console.log('合格 with Fly の部屋データ');
+
   // 送る処理が紛れ込んでも、ブラウザが止めること。手元の受け口に何も届かないのを見る。
   const hits = [];
   const server = createServer((request, response) => { hits.push(request.url); response.end(); });
